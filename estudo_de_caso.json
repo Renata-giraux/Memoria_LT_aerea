@@ -1,0 +1,61 @@
+{
+  "projeto": {
+    "nome": "LT 500 kV – configuração 500CSH1 da EPE (2022), 4 × CAA Rail",
+    "descricao": "Estudo de caso da seção 3.3 de Pinheiro (2026): linha de 500 kV com a configuração 500CSH1 e feixe de quatro cabos CAA Rail, com as premissas ambientais e os critérios da nota técnica EPE-DEE-NT-012/2018-rev1 (EPE, 2022).",
+    "tensao_nominal_kV": 500
+  },
+  "condutor": {
+    "nome": "CAA Rail 954 MCM (45/7)",
+    "diametro_mm": 29.59,
+    "diametro_fio_externo_mm": 3.70,
+    "resistencia_ohm_km": 0.0683,
+    "resistencia_tipo": "ca",
+    "resistencia_temperatura_C": 50,
+    "material": "aluminio"
+  },
+  "feixe": {"subcondutores": 4, "espacamento_m": 0.4572},
+  "ambiente": {
+    "temperatura_C": 36,
+    "temperatura_maxima_C": 36,
+    "altitude_m": 500,
+    "vento_m_s": 1.0,
+    "radiacao_W_m2": 1000,
+    "emissividade": 0.5,
+    "absortividade": 0.5
+  },
+  "capacidade_corrente": {
+    "temperatura_normal_C": 65,
+    "temperatura_emergencia_C": 85,
+    "curva_ate_C": 120
+  },
+  "curto_circuito": {
+    "falta": {
+      "corrente_kA": 3.0,
+      "duracao_s": 0.5,
+      "relacao_X_R": 15,
+      "observacao": "Corrente de falta, duração e relação X/R adotadas como hipótese."
+    },
+    "cabos": [
+      {"nome": "EAR 3/8\"", "tipo": "homogeneo", "material": "aco",
+       "secao_mm2": 51.03, "resistencia_ohm_km": 4.1889,
+       "resistencia_temperatura_C": 25, "classe_limite": "aco"},
+      {"nome": "OPGW 13,3 mm", "tipo": "fabricante", "I2t_kA2s": 30.0,
+       "temperatura_inicial_fabricante_C": 50, "classe_limite": "opgw"}
+    ]
+  },
+  "corona": {
+    "fator_superficie": 0.82,
+    "densidade_relativa_ar": 0.88,
+    "fases": [
+      {"nome": "A", "x_m": -10.8, "altura_fixacao_m": 36.02, "flecha_m": 23.0},
+      {"nome": "B", "x_m": 0.0, "altura_fixacao_m": 36.02, "flecha_m": 23.0},
+      {"nome": "C", "x_m": 10.8, "altura_fixacao_m": 36.02, "flecha_m": 23.0}
+    ],
+    "para_raios": [
+      {"nome": "OPGW", "x_m": -10.78, "altura_fixacao_m": 46.0, "flecha_m": 18.4,
+       "diametro_mm": 13.3},
+      {"nome": "EAR", "x_m": 10.78, "altura_fixacao_m": 46.0, "flecha_m": 18.4,
+       "diametro_mm": 9.14}
+    ]
+  }
+}
